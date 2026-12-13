@@ -24,6 +24,8 @@ scendono già in italiano, alla fonte.
 
 Nessuna modifica alla logica: le funzioni, le API e la struttura dei dati sono quelle originali.
 
+Repository: https://github.com/theblackcloud-ai/mirofish-italiano
+
 ## Requisiti
 
 Gli stessi del progetto originale: Docker (o Python 3.11 + Node), una chiave per un modello

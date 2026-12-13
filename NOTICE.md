@@ -2,7 +2,7 @@
 
 **Progetto originale:** MiroFish — https://github.com/666ghj/MiroFish
 **Licenza:** GNU Affero General Public License v3.0 (il testo è in `LICENSE`, invariato)
-**Questo fork:** MiroFish Italiano (github.com/quietloft/mirofish-italiano) — traduzione italiana di interfaccia e prompt
+**Questo fork:** MiroFish Italiano (github.com/theblackcloud-ai/mirofish-italiano) — traduzione italiana di interfaccia e prompt
 
 La AGPL-3.0 (art. 5) chiede che le versioni modificate riportino le modifiche e la data. Questo
 file assolve a quell'obbligo.
