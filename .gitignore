@@ -1,0 +1,16 @@
+# dipendenze e build
+node_modules/
+.venv/
+venv/
+dist/
+__pycache__/
+*.pyc
+
+# dati e segreti: mai nel repository
+.env
+.env.*
+backend/uploads/
+backend/logs/
+*.log
+*.db
+*.sqlite

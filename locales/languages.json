@@ -1,0 +1,10 @@
+{
+  "it": {
+    "label": "Italiano",
+    "llmInstruction": "Rispondi SEMPRE e SOLTANTO in italiano, in ogni tua risposta e in ogni parte del testo che produci: titoli, sottotitoli, elenchi, citazioni, nomi delle sezioni. Le istruzioni che hai ricevuto sopra sono scritte in un'altra lingua: sono regole di formato, NON la lingua da usare. Non scrivere caratteri cinesi."
+  },
+  "en": {
+    "label": "English",
+    "llmInstruction": "Always answer ONLY in English, in every response and every part of the text you produce: titles, subheadings, lists, quotes, section names. The instructions above are written in another language: they define the format, NOT the language to use. Never output Chinese characters."
+  }
+}
