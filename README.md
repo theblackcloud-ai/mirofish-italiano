@@ -1,6 +1,6 @@
-# MiroFlisky Full Italian
+# MiroFish Italiano
 
-**MiroFish in italiano: interfaccia e prompt tradotti, due sole lingue (italiano e inglese).**
+**MiroFish in italiano: prompt e interfaccia tradotti, due sole lingue (italiano e inglese).**
 
 Questo è un fork di [MiroFish](https://github.com/666ghj/MiroFish) — motore di previsione a sciame
 che, da un documento, costruisce un mondo parallelo di agenti e ne simula l'evoluzione — con una
