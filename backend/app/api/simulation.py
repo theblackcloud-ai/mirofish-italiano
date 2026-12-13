@@ -747,6 +747,50 @@ def get_prepare_status():
         }), 500
 
 
+@simulation_bp.route('/<simulation_id>', methods=['DELETE'])
+def delete_simulation(simulation_id: str):
+    """Elimina una simulazione dalla cronologia, con i suoi report."""
+    import shutil
+    import json as _json
+    try:
+        try:
+            SimulationRunner.stop_simulation(simulation_id)
+        except Exception:
+            pass  # non era in esecuzione: va bene lo stesso
+        manager = SimulationManager()
+        if manager.get_simulation(simulation_id) is None:
+            return jsonify({
+                "success": False,
+                "error": f"Simulazione inesistente: {simulation_id}"
+            }), 404
+        cartella = manager._get_simulation_dir(simulation_id)
+        shutil.rmtree(cartella)
+        report_eliminati = 0
+        report_dir = os.path.join(os.path.dirname(cartella), '..', 'reports')
+        if os.path.isdir(report_dir):
+            for nome in os.listdir(report_dir):
+                meta = os.path.join(report_dir, nome, 'meta.json')
+                if not os.path.isfile(meta):
+                    continue
+                try:
+                    with open(meta, encoding='utf-8') as fh:
+                        if _json.load(fh).get('simulation_id') == simulation_id:
+                            shutil.rmtree(os.path.join(report_dir, nome))
+                            report_eliminati += 1
+                except Exception:
+                    continue
+        logger.info(f"Simulazione {simulation_id} eliminata (report: {report_eliminati})")
+        return jsonify({
+            "success": True,
+            "simulation_id": simulation_id,
+            "reports_deleted": report_eliminati
+        })
+    except Exception as e:
+        logger.error(f"Errore nell'eliminazione della simulazione {simulation_id}: {e}")
+        traceback.print_exc()
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
 @simulation_bp.route('/<simulation_id>', methods=['GET'])
 def get_simulation(simulation_id: str):
     """Ottieni lo stato della simulazione"""

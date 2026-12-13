@@ -32,6 +32,12 @@
         <!-- 卡片头部：simulation_id 和 功能可用状态 -->
         <div class="card-header">
           <span class="card-id">{{ formatSimulationId(project.simulation_id) }}</span>
+          <button
+            class="card-delete"
+            :title="$t('history.delete')"
+            :disabled="eliminando === project.simulation_id"
+            @click.stop="eliminaSimulazione(project)"
+          >{{ eliminando === project.simulation_id ? '…' : '✕' }}</button>
           <div class="card-status-icons">
             <span 
               class="status-icon" 
@@ -194,7 +200,7 @@
 import { ref, computed, onMounted, onUnmounted, onActivated, watch, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { getSimulationHistory } from '../api/simulation'
+import { getSimulationHistory, deleteSimulation } from '../api/simulation'
 
 const router = useRouter()
 const route = useRoute()
@@ -202,6 +208,7 @@ const { t } = useI18n()
 
 // 状态
 const projects = ref([])
+const eliminando = ref(null)
 const loading = ref(true)
 const isExpanded = ref(false)
 const hoveringCard = ref(null)
@@ -443,6 +450,24 @@ const goToReport = () => {
 }
 
 // 加载历史项目
+const eliminaSimulazione = async (project) => {
+  const domanda = t('history.deleteConfirm', { id: formatSimulationId(project.simulation_id) })
+  if (!window.confirm(domanda)) return
+  try {
+    eliminando.value = project.simulation_id
+    const res = await deleteSimulation(project.simulation_id)
+    if (res.data && res.data.success) {
+      projects.value = projects.value.filter(p => p.simulation_id !== project.simulation_id)
+    } else {
+      window.alert(res.data && res.data.error ? res.data.error : t('history.deleteError'))
+    }
+  } catch (e) {
+    window.alert(t('history.deleteError'))
+  } finally {
+    eliminando.value = null
+  }
+}
+
 const loadHistory = async () => {
   try {
     loading.value = true
@@ -694,6 +719,26 @@ onUnmounted(() => {
 }
 
 /* 卡片头部 */
+.card-delete {
+  margin-left: 8px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.card-delete:hover {
+  color: #fff;
+  border-color: rgba(255, 80, 80, 0.7);
+  background: rgba(255, 60, 60, 0.18);
+}
+.card-delete:disabled { opacity: 0.4; cursor: default; }
+
 .card-header {
   display: flex;
   justify-content: space-between;

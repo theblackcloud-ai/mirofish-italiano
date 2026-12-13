@@ -322,7 +322,10 @@
     "notStarted": "Non avviato",
     "roundsProgress": "{current}/{total} turni",
     "untitledSimulation": "Simulazione senza titolo",
-    "unknownFile": "File sconosciuto"
+    "unknownFile": "File sconosciuto",
+    "delete": "Elimina dalla cronologia",
+    "deleteConfirm": "Eliminare la simulazione {id} e i suoi report? L'operazione non si può annullare.",
+    "deleteError": "Eliminazione non riuscita"
   },
   "api": {
     "projectNotFound": "Progetto non trovato: {id}",
